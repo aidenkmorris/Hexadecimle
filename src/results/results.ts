@@ -1,4 +1,7 @@
 // Aiden K Morris
+import "../styles/shared.css";
+import "../styles/results.css";
+
 const resultsJSON = sessionStorage.getItem("results");
 
 if(!resultsJSON) {

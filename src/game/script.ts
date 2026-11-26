@@ -1,5 +1,5 @@
 // Aiden K Morris
-import { SeededRandom } from "./tool";
+import { SeededRandom } from "../tool";
 
 sessionStorage.removeItem("results");
 

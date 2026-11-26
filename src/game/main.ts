@@ -1,5 +1,6 @@
 // Aiden K Morris
-import "./style.css"
+import "../styles/shared.css";
+import "../styles/style.css";
 import { makeGuess } from "./script"
 
 const formMakeGuess = document.querySelector<HTMLButtonElement>("#formMakeGuess");

@@ -17,3 +17,8 @@ export class SeededRandom {
         this.random = mulberry32(seed);
     }
 }
+
+// Function to format decimals
+export function formatNumber(num: number) {
+  return String(Math.round(num * 1000) / 1000).padEnd(6, '0');;
+}

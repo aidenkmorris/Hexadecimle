@@ -31,6 +31,7 @@ let previousDistance = 500;
 
 interface Results {
   date: string;
+  color: string;
   numberOfGuesses: number;
   bestGuess: string;
   bestDistance: number;
@@ -93,6 +94,7 @@ export function makeGuess() {
     alert("You got the Hexadecimle (#" + color + ") in " + numberOfGuesses + " guesses!");
     results = {
       date: date,
+      color: color,
       numberOfGuesses: numberOfGuesses,
       bestGuess: bestGuess,
       bestDistance: bestDistance,

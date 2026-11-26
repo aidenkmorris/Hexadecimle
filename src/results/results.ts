@@ -34,6 +34,9 @@ else {
 
     const resultsBox = document.querySelector<HTMLElement>("#resultsBox");
     resultsBox!.style.backgroundColor = "#" + results.bestGuess;
+
+    const resultsInfo = document.querySelector<HTMLElement>("#resultsInfo");
+    resultsInfo!.style.setProperty("--hexadecimle-color", "#" + results.color)
   }
 
   window.onload = main;

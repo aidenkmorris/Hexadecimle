@@ -43,7 +43,25 @@ export let results: Results
 
 document.querySelector<HTMLFormElement>("#formMakeGuess")?.reset();
 
+let routeToResults = false;
+
 export function makeGuess() {	
+  if(routeToResults) {
+    // Save results data as object
+    results = {
+      date: date,
+      color: color,
+      numberOfGuesses: numberOfGuesses,
+      bestGuess: bestGuess,
+      bestDistance: bestDistance,
+      guessDistances: guessDistances
+    }
+    
+    // Set session variable for results
+    sessionStorage.setItem("results", JSON.stringify(results));
+    window.location.replace("/results/");
+  }
+
   const r = document.querySelector<HTMLInputElement>("#R")!.value;
   const g = document.querySelector<HTMLInputElement>("#G")!.value;
   const b = document.querySelector<HTMLInputElement>("#B")!.value;
@@ -67,6 +85,8 @@ export function makeGuess() {
     + (blueValue - blueGuess) * (blueValue - blueGuess)
   );
 
+  guessDistances.push(distance);
+
   const labelGuess = document.querySelector<HTMLElement>("#infoGuess");
   if(labelGuess) labelGuess.innerHTML = "Your Guess: #" + guess;
 
@@ -86,26 +106,15 @@ export function makeGuess() {
   
   previousGuess = guess;
   previousDistance = distance;
-  
+
   if(guess == color || numberOfGuesses >= 6) {
-    alert("You got the Hexadecimle (#" + color + ") in " + numberOfGuesses + " guesses!");
-    results = {
-      date: date,
-      color: color,
-      numberOfGuesses: numberOfGuesses,
-      bestGuess: bestGuess,
-      bestDistance: bestDistance,
-      guessDistances: guessDistances
-    }
-    
-    // Set session variable for results
-    sessionStorage.setItem("results", JSON.stringify(results));
-    window.location.replace("/results/");
+    routeToResults = true;
+    document.querySelector<HTMLElement>("#infoNumber")!.textContent = "Go to results";
   }
 
   numberOfGuesses++;
   let infoNumber = document.querySelector<HTMLElement>("#infoNumber");
-  if(infoNumber) infoNumber.innerHTML = "Submit Guess #" + numberOfGuesses;
+  if(infoNumber && !routeToResults) infoNumber.innerHTML = "Submit Guess #" + numberOfGuesses;
 }
 
 function main() {

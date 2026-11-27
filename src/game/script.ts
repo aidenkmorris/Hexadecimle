@@ -67,28 +67,25 @@ export function makeGuess() {
     + (blueValue - blueGuess) * (blueValue - blueGuess)
   );
 
-  guessDistances.push(distance);
-  console.log(guessDistances);
-
   const labelGuess = document.querySelector<HTMLElement>("#infoGuess");
   if(labelGuess) labelGuess.innerHTML = "Your Guess: #" + guess;
 
   const labelDistance = document.querySelector<HTMLElement>("#infoDistance");
-  if(labelDistance) labelDistance.innerHTML = "Distance: " + Math.round(distance * 1000) / 1000;
+  if(labelDistance) labelDistance.innerHTML = "Distance: " + distance.toFixed(3);
   
   if(distance < bestDistance) {
     document.querySelector<HTMLElement>("#infoBestGuess")!.innerHTML = "Best Guess: #" + guess;
     bestGuess = guess;
 
-    document.querySelector<HTMLElement>("#infoBestDistance")!.innerHTML = "Best Distance: " + Math.round(distance * 1000) / 1000;
+    document.querySelector<HTMLElement>("#infoBestDistance")!.innerHTML = "Best Distance: " + distance.toFixed(3);
     bestDistance = distance;
   }
   
   document.querySelector<HTMLElement>("#infoPreviousGuess")!.innerHTML = "Previous Guess: #" + previousGuess;
-  document.querySelector<HTMLElement>("#infoPreviousDistance")!.innerHTML = "Previous Distance: " + previousDistance;
+  document.querySelector<HTMLElement>("#infoPreviousDistance")!.innerHTML = "Previous Distance: " + previousDistance.toFixed(3);
   
   previousGuess = guess;
-  previousDistance = Math.round(distance * 1000) / 1000;
+  previousDistance = distance;
   
   if(guess == color || numberOfGuesses >= 6) {
     alert("You got the Hexadecimle (#" + color + ") in " + numberOfGuesses + " guesses!");

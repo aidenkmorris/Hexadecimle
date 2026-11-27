@@ -1,7 +1,6 @@
 // Aiden K Morris
 import "../styles/shared.css";
 import "../styles/results.css";
-import { formatNumber } from "../tool";
 
 const resultsJSON = sessionStorage.getItem("results");
 
@@ -19,12 +18,12 @@ else {
   
   labelColor!.textContent = "#" + results.color;
   labelBestGuess!.textContent = "#" + results.bestGuess;
-  labelBestDistance!.textContent = String(Math.round(results.bestDistance * 1000) / 1000);
+  labelBestDistance!.textContent = results.bestDistance.toFixed(3);
   labelDate!.textContent = results.date;
 
   results.guessDistances.forEach((e: number) => {
     const pElement = document.createElement("p");
-    pElement.textContent = formatNumber(e);
+    pElement.textContent = e.toFixed(3);
     infoBox!.appendChild(pElement);
   });
 

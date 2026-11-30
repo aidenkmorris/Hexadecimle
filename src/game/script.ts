@@ -38,14 +38,33 @@ interface Results {
   guessDistances: Array<number>
 };
 
-let guessDistances: Array<number> = [];
+const guesses: Array<string> = [];
+const guessDistances: Array<number> = [];
 export let results: Results
 
 document.querySelector<HTMLFormElement>("#formMakeGuess")?.reset();
 
 let routeToResults = false;
 
+function validateGuess(guess: string): string | null {
+  // Regex for valid 6-character hex code
+  const regex = /^([0-9A-Fa-f]{6})$/;
+  
+  // If the guess is not a valid 6-character hex code...
+  if(!regex.test(guess)) {
+    return "Please enter a valid 6-character hex code.";
+  }
+  // If the guess has already been made...
+  else if(guesses.includes(guess)) {
+    return "You already made that guess!";
+  }
+  
+  // Otherwise, it is a valid guess
+  return null;
+}
+
 export function makeGuess() {	
+  // If the game is over...
   if(routeToResults) {
     // Save results data as object
     results = {
@@ -60,13 +79,25 @@ export function makeGuess() {
     // Set session variable for results
     sessionStorage.setItem("results", JSON.stringify(results));
     window.location.replace("/results/");
+    return;
   }
 
+  // Compile the color components into a guess
   const r = document.querySelector<HTMLInputElement>("#R")!.value;
   const g = document.querySelector<HTMLInputElement>("#G")!.value;
   const b = document.querySelector<HTMLInputElement>("#B")!.value;
   const guess = (r + g + b).toLowerCase();
+
+  // Validate the guess
+  const checkError = validateGuess(guess);
+
+  // If the guess is invalid, report the error and return
+  if(checkError) {
+    alert(checkError);
+    return;
+  }
   
+  // Display the guess color
   document.querySelector<HTMLElement>("#box")!.style.backgroundColor = "#" + guess;
   
   // Guessed color
@@ -79,14 +110,19 @@ export function makeGuess() {
   const greenValue = hexToDecimal(color.charAt(2) + color.charAt(3));
   const blueValue = hexToDecimal(color.charAt(4) + color.charAt(5));
   
+  // Calculate the 3D spatial distance between
+  // the actual color and the guessed color
   const distance = Math.sqrt(
       (redValue - redGuess) * (redValue - redGuess)
     + (greenValue - greenGuess) * (greenValue - greenGuess)
     + (blueValue - blueGuess) * (blueValue - blueGuess)
   );
 
+  // Save the guess and its distance
+  guesses.push(guess);
   guessDistances.push(distance);
 
+  // Update labels
   const labelGuess = document.querySelector<HTMLElement>("#infoGuess");
   if(labelGuess) labelGuess.innerHTML = "Your Guess: #" + guess;
 
@@ -107,6 +143,8 @@ export function makeGuess() {
   previousGuess = guess;
   previousDistance = distance;
 
+  // If the color is guessed or 6 guesses 
+  // have been made, the game is over
   if(guess == color || numberOfGuesses >= 6) {
     routeToResults = true;
     document.querySelector<HTMLElement>("#infoNumber")!.textContent = "Go to results";
